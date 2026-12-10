@@ -34,27 +34,35 @@
     // "./configs/rpi02/plots/turo_depreciation.json",
     // "./configs/rpi02/plots/turo_earnings.json",
     // "./configs/rpi02/plots/turo_distance.json",
-    "./configs/rpi02/plots/rtsp.json",
-    "./configs/rpi02/plots/rtsp2.json",
+    // "./configs/rpi02/plots/rtsp.json",
+    // "./configs/rpi02/plots/rtsp2.json",
 
     // DATE TIME
     "./configs/rpi02/date_time/time.json",
     "./configs/rpi02/date_time/date.json",
-    "./configs/rpi02/date_time/day_of_week.json",
 
     // SENTRA
     "./configs/rpi02/sentra/turo_sentra_trips.json",
     "./configs/rpi02/sentra/turo_sentra_next.json",
+    "./configs/rpi02/sentra/traccar_sentra_slideshow.json",
     // "./configs/rpi02/sentra/turo_sentra_table.json",
 
     // CX5
     "./configs/rpi02/cx5/turo_cx5_trips.json",
     "./configs/rpi02/cx5/turo_cx5_next.json",
+    "./configs/rpi02/cx5/traccar_cx5_slideshow.json",
     // "./configs/rpi02/cx5/turo_cx5_table.json",
 
     // SENTRA25
     "./configs/rpi02/sentra25/turo_sentra25_trips.json",
     "./configs/rpi02/sentra25/turo_sentra25_next.json",
+    "./configs/rpi02/sentra25/traccar_sentra25_slideshow.json",
+    // "./configs/rpi02/sentra/turo_sentra_table.json",
+
+    // TRANSIT
+    "./configs/rpi02/transit/turo_transit_trips.json",
+    "./configs/rpi02/transit/turo_transit_next.json",
+    "./configs/rpi02/transit/traccar_transit_slideshow.json",
     // "./configs/rpi02/sentra/turo_sentra_table.json",
 
     // SYSTEM
