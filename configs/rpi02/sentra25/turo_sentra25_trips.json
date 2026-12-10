@@ -8,8 +8,7 @@
         "vehicle_nickname": "sentra25",
         "database_url": "sqlite:///$HOME/turo.db",
         "refresh_time": "60s",
-        "nmonths": 5,
-        "start_date": "2026-09-01",
+        "nmonths": 3,
         "hide_months": true,
         "hide_vehicle_name": true,
     }
