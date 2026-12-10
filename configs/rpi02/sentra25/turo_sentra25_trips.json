@@ -9,7 +9,7 @@
         "database_url": "sqlite:///$HOME/turo.db",
         "refresh_time": "60s",
         "nmonths": 5,
-        "hide_months": false,
-        "hide_vehicle_name": false,
+        "hide_months": true,
+        "hide_vehicle_name": true,
     }
 }
