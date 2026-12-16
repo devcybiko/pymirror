@@ -2,7 +2,7 @@
     "tile": {
         "class": "turo_trip",
         "name": "turo_transit_trips",
-        "position": "0,210,1.00,+60",
+        "position": "0,210,1.00,+65",
     },
     "turo_trip": {
         "vehicle_nickname": "transit",

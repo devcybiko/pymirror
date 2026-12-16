@@ -59,5 +59,5 @@ class ClockTile(PMTile):
 		if to_upper:
 			self.curr_time = self.curr_time.upper()
 
-		return self.curr_time != self.last_time
+		return (self.curr_time != self.last_time) or self._tiledef.force
 
