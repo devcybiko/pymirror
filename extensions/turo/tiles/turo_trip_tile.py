@@ -111,6 +111,18 @@ class TuroTripTile(PMTile):
         self._gfx_pop()
         return x, y
 
+    def _render_midnight_markers(self, box):
+        bm, gfx = self._gfx_push()
+        gfx.fill_color = "#888"
+        gfx.color = "#888"
+        for day in range((box.end - box.start).days + 2):
+            x = box.x + round(day * box.pixels_per_day)
+            y = box.y
+            h = box.h
+            _x, _y = bm.rectangle((x, y, x + 1, y + h), fill="#888", outline=None)
+        self._gfx_pop()
+        return _x, _y
+
     def _render_weekend_markers(self, box):
         bm, gfx = self._gfx_push()
         gfx.fill_color = "#333"
@@ -210,6 +222,7 @@ class TuroTripTile(PMTile):
         box = self._compute_month_box(month_n, x, y, w, h)
         box.y += self.dims.padding
         self._render_weekend_markers(box)
+        self._render_midnight_markers(box)
         _x, _y = bm.rectangle((box.x, box.y, box.x + box.w, box.y + box.h), fill=None)
         self._gfx_pop()
         return _x, _y
