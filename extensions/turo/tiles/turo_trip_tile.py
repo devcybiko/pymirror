@@ -20,6 +20,7 @@ class TuroTripConfig:
     start_date: str = None
     hide_months: bool = False
     hide_vehicle_name: bool = False
+    day_marker_color: str = "#444"
 
 class TuroTripTile(PMTile):
     def __init__(self, pm, config: DefaultMunch):
@@ -112,14 +113,15 @@ class TuroTripTile(PMTile):
         return x, y
 
     def _render_midnight_markers(self, box):
+        color = self._trip.day_marker_color
         bm, gfx = self._gfx_push()
-        gfx.fill_color = "#888"
-        gfx.color = "#888"
+        gfx.fill_color = color
+        gfx.color = color
         for day in range((box.end - box.start).days + 2):
             x = box.x + round(day * box.pixels_per_day)
             y = box.y
             h = box.h
-            _x, _y = bm.rectangle((x, y, x + 1, y + h), fill="#888", outline=None)
+            _x, _y = bm.rectangle((x, y, x + 1, y + h), fill=color, outline=None)
         self._gfx_pop()
         return _x, _y
 
