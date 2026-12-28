@@ -11,6 +11,16 @@ from tables.turo_vehicles_table import TuroVehiclesTable
 
 from tiles.turo_calculations import annual_income, annual_sum_of_days
 
+BAR_COLORS = {
+    "Booked": "orange",
+    "In-progress": "blue",
+    "Completed": "green",
+    "Personal": "gray",
+    "Blocked": "red",
+    "Dummy": None
+}
+STATUS_LIST = BAR_COLORS.keys()
+
 @dataclass
 class TuroTripConfig:
     database_url: str 
@@ -81,13 +91,7 @@ class TuroTripTile(PMTile):
         bar.x = 0
         bar.y = y
         bar.h = self.dims.trip_box_h
-        bar.colors = {
-            "Booked": "orange",
-            "In-progress": "blue",
-            "Completed": "green",
-            "Personal": "gray",
-            "Dummy": None
-        }
+        bar.colors = BAR_COLORS
         if trip_start and trip_end:
             bar.start_days = (trip_start - self.cal.start).total_seconds() / 86400
             bar.end_days = (trip_end - self.cal.start).total_seconds() / 86400
@@ -178,16 +182,16 @@ class TuroTripTile(PMTile):
         for trip in vehicle_trips:
             trip_start = trip.trip_start
             trip_end = trip.trip_end
-            if trip.trip_status not in (status_list + ["Dummy"]): 
+            if trip.trip_status not in (status_list): 
                 print("...Skipping trip ", trip.trip_status)
                 continue # its not an interesting trip
             if trip_end <= trip_start: continue # might happen if we use the min/max values
-            if (trip_start > box.end): continue # if the trip is not within the month boundary
-            if (trip_end < box.start): continue # if the trip is not within the month boundary
-            # if trip.trip_status == "Booked":
-            #     print(f"{x},{y},{month_n},{status_list},{trip.trip_status},{trip.trip_start},{trip.trip_end}")
+            # if (trip_start > box.end): continue # if the trip is not within the month boundary
+            # if (trip_end < box.start): continue # if the trip is not within the month boundary
+            # if trip.trip_status == "Blocked":
+            #     print("Blocked trip: ", trip.vehicle_nickname, trip.trip_status, trip_start, trip_end, box.start, box.end)
             bar = self._compute_trip_bar(y, box, trip_start, trip_end, trip.trip_days)
-            if trip.trip_status == "Personal":
+            if trip.trip_status in ("Personal", "Blocked"):
                 trip.total_earnings = None # we dont want to show earnings for personal trips
             _x, y0 = self._render_trip_earnings(gfx, y, box, bar, trip)
             _x, _y = self._render_trip_days_bar(gfx, y0, bar, trip)
@@ -195,7 +199,7 @@ class TuroTripTile(PMTile):
         self._gfx_pop()
         return _x, _y
 
-    def _render_trips(self, x, y, vehicle, vehicle_trips, status_list=["Booked", "Completed", "In-progress", "Personal"]):
+    def _render_trips(self, x, y, vehicle, vehicle_trips, status_list):
         _x, _y = (0, 0)
         for month_n in range(0, self.nmonths):
             _x, _y = self._render_trip(x, y, month_n, vehicle, vehicle_trips, status_list)
@@ -263,7 +267,7 @@ class TuroTripTile(PMTile):
         _, y0 = self._render_vehicle_name(x, y, vehicle.nickname, self.trips)
         _, y1 = self._render_month_names(x, y0, vehicle, self.trips)
         _, y2 = self._render_month_boxes(x, y1, vehicle, self.trips)
-        _, y3 = self._render_trips(x, y1, vehicle, self.trips)
+        _, y3 = self._render_trips(x, y1, vehicle, self.trips, STATUS_LIST)
         _, y4 = self._render_today_marker(x, y1, vehicle, self.trips)
         y = y2 + self.dims.padding*2
         
@@ -279,7 +283,7 @@ class TuroTripTile(PMTile):
         for row in rows:
             trip = DefaultMunch.fromDict(row.__dict__)
             del trip["_sa_instance_state"] # we dont need the id field
-            if trip.trip_status in ("Booked", "In-progress", "Completed", "Personal"):
+            if trip.trip_status in ("Blocked", "Booked", "In-progress", "Completed", "Personal"):
                 self.trips.append(trip)
         rows = self.turo_db.get_all_where(TuroVehiclesTable, f"nickname='{self._trip.vehicle_nickname}'")
         rows = sorted(rows, key=lambda x: x.vehicle_id)
